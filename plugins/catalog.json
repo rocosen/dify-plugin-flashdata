@@ -13,9 +13,7 @@
       "ja_JP": "リアルタイム Google ウェブ検索。順位付きリンク・スニペット・SERP 情報を JSON または LLM 向け Markdown で取得。クレジットカード不要の無料トライアル対応。"
     },
     "tags": [
-      "search",
-      "productivity",
-      "utilities"
+      "search"
     ],
     "icon": "google.svg"
   },
@@ -33,9 +31,7 @@
       "ja_JP": "リアルタイム Google ニュース検索。見出し・配信元・日時・記事リンクを JSON または Markdown で取得。クレジットカード不要の無料トライアル対応。"
     },
     "tags": [
-      "search",
-      "news",
-      "productivity"
+      "search"
     ],
     "icon": "google.svg"
   },
@@ -53,9 +49,7 @@
       "ja_JP": "リアルタイム Google 画像検索。画像 URL・サムネイル・解像度・参照元ページを JSON / Markdown で取得。クレジットカード不要の無料トライアル対応。"
     },
     "tags": [
-      "search",
-      "image",
-      "design"
+      "search"
     ],
     "icon": "google.svg"
   },
@@ -73,9 +67,7 @@
       "ja_JP": "リアルタイム Google ショッピング検索。商品・販売元・価格・リンクを JSON / Markdown で取得。クレジットカード不要の無料トライアル対応。"
     },
     "tags": [
-      "search",
-      "business",
-      "productivity"
+      "search"
     ],
     "icon": "google.svg"
   },
@@ -93,9 +85,7 @@
       "ja_JP": "ウェブ横断のリアルタイム Google 動画検索。タイトル・リンク・再生時間を JSON / Markdown で取得。クレジットカード不要の無料トライアル対応。"
     },
     "tags": [
-      "search",
-      "videos",
-      "entertainment"
+      "search"
     ],
     "icon": "google.svg"
   },
@@ -113,9 +103,7 @@
       "ja_JP": "リアルタイム Google プレイス・ローカル店舗検索。住所・評価・カテゴリ・連絡先を JSON / Markdown で取得。MEO 分析やリード開拓に最適（無料トライアル対応）。"
     },
     "tags": [
-      "search",
-      "travel",
-      "business"
+      "search"
     ],
     "icon": "google.svg"
   },
@@ -133,9 +121,7 @@
       "ja_JP": "キーワード・公開日・長さ・並び順フィルタ対応の YouTube 検索（1〜20 件）。JSON / LLM 向け Markdown 出力対応、クレジットカード不要の無料トライアルで開始。"
     },
     "tags": [
-      "videos",
-      "search",
-      "social"
+      "videos"
     ],
     "icon": "youtube.svg"
   },
@@ -153,9 +139,7 @@
       "ja_JP": "最大 700 件までフィルタ付きで取得できる YouTube 拡張検索。大規模動画リサーチ向け、JSON / Markdown 出力・無料トライアル対応。"
     },
     "tags": [
-      "videos",
-      "search",
-      "productivity"
+      "videos"
     ],
     "icon": "youtube.svg"
   },
@@ -173,9 +157,7 @@
       "ja_JP": "YouTube 動画のタイトル・概要欄・チャプター・チャンネル情報・統計を JSON / Markdown で取得。クレジットカード不要の無料トライアル対応。"
     },
     "tags": [
-      "videos",
-      "social",
-      "utilities"
+      "videos"
     ],
     "icon": "youtube.svg"
   },
@@ -193,9 +175,7 @@
       "ja_JP": "タイムスタンプ付き YouTube 字幕・全文テキストを JSON / LLM 向け Markdown で取得。動画要約や RAG に最適（クレジットカード不要の無料トライアル対応）。"
     },
     "tags": [
-      "videos",
-      "productivity",
-      "education"
+      "videos"
     ],
     "icon": "youtube.svg"
   },
@@ -213,9 +193,7 @@
       "ja_JP": "クリエイター登録の YouTube 手動字幕をタイムスタンプ付きで JSON / Markdown 取得。クレジットカード不要の無料トライアル対応。"
     },
     "tags": [
-      "videos",
-      "productivity",
-      "education"
+      "videos"
     ],
     "icon": "youtube.svg"
   },
@@ -233,9 +211,7 @@
       "ja_JP": "YouTube 動画の Creative Commons ライセンス分類メタデータを JSON / Markdown で確認（利用許諾を付与するものではありません）。無料トライアル対応。"
     },
     "tags": [
-      "videos",
-      "utilities",
-      "education"
+      "videos"
     ],
     "icon": "youtube.svg"
   },
@@ -253,9 +229,7 @@
       "ja_JP": "@handle から YouTube チャンネル概要と最新動画（1〜100 件）を JSON / Markdown で取得。競合分析に最適（無料トライアル対応）。"
     },
     "tags": [
-      "videos",
-      "social",
-      "business"
+      "videos"
     ],
     "icon": "youtube.svg"
   },
@@ -273,9 +247,7 @@
       "ja_JP": "クエリ接頭辞・言語・地域別の YouTube 検索サジェスト候補を JSON / Markdown で取得。キーワード調査に最適（無料トライアル対応）。"
     },
     "tags": [
-      "videos",
-      "search",
-      "social"
+      "videos"
     ],
     "icon": "youtube.svg"
   },
@@ -293,9 +265,7 @@
       "ja_JP": "YouTube の動画・音声・クリップを S3 / GCS / Azure / R2 へ非同期クラウド配信。ジョブ状態・結果取得ツール付き（クレジットカード不要の無料トライアル対応）。"
     },
     "tags": [
-      "videos",
-      "utilities",
-      "productivity"
+      "videos"
     ],
     "icon": "youtube.svg"
   }
