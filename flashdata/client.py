@@ -15,22 +15,46 @@ class FlashDataError(ValueError):
     """An actionable error that never includes credentials or raw server output."""
 
 
+VALID_RESPONSE_FORMATS = ("json", "markdown")
+
+
+def normalize_response_format(value: Any) -> str:
+    if value in (None, ""):
+        return "json"
+    if not isinstance(value, str):
+        raise FlashDataError("response_format must be 'json' or 'markdown'.")
+    normalized = value.strip().lower()
+    if normalized not in VALID_RESPONSE_FORMATS:
+        raise FlashDataError("response_format must be 'json' or 'markdown'.")
+    return normalized
+
+
 class FlashDataClient:
     def __init__(self, api_key: Any):
         if not isinstance(api_key, str) or not api_key.strip():
             raise FlashDataError("Configure your FlashData API key in the tool provider.")
         self.api_key = api_key.strip()
 
-    def _request(self, method: str, url: str, body: dict | None = None, *, authenticated=True) -> httpx.Response:
+    def _request(
+        self,
+        method: str,
+        url: str,
+        body: dict | None = None,
+        *,
+        authenticated: bool = True,
+        extra_headers: dict[str, str] | None = None,
+    ) -> httpx.Response:
         try:
-            # No redirects or retries: a lost POST response may already be billed.
+            # No redirects or retries: a lost POST response may already have used credits.
+            headers = {
+                **({"X-API-Key": self.api_key} if authenticated else {}),
+                "X-Request-Id": str(uuid4()),
+                "Accept": "application/json",
+                **(extra_headers or {}),
+            }
             with httpx.Client(timeout=httpx.Timeout(120.0, connect=15.0),
                               follow_redirects=False, trust_env=False) as client:
-                response = client.request(method, url, json=body, headers={
-                    **({"X-API-Key": self.api_key} if authenticated else {}),
-                    "X-Request-Id": str(uuid4()),
-                    "Accept": "application/json",
-                })
+                response = client.request(method, url, json=body, headers=headers)
                 if len(response.content) > 20 * 1024 * 1024:
                     raise FlashDataError("Result exceeds the plugin's 20 MiB limit. Retrieve it from FlashData Jobs; do not repeat the query.")
                 return response
@@ -39,7 +63,7 @@ class FlashDataClient:
         except (httpx.HTTPError, ValueError):
             if method == "POST":
                 raise FlashDataError(
-                    "The query outcome is unknown and may already be charged. "
+                    "The query outcome is unknown and may already have used credits. "
                     "Check Jobs in the FlashData console before submitting again."
                 ) from None
             raise FlashDataError("Could not complete this read. Retry the read later; do not resubmit the query.") from None
@@ -60,8 +84,10 @@ class FlashDataClient:
     def validate_credentials(self) -> None:
         self._check_status(self._request("GET", AUTH_URL))
 
-    def query(self, payload: dict) -> dict:
-        response = self._request("POST", QUERY_URL, payload)
+    def query(self, payload: dict, *, response_format: str = "json") -> dict:
+        fmt = normalize_response_format(response_format)
+        extra_headers = {"X-Respond-With": "markdown"} if fmt == "markdown" else None
+        response = self._request("POST", QUERY_URL, payload, extra_headers=extra_headers)
         self._check_status(response)
         try:
             data = response.json()
@@ -72,6 +98,10 @@ class FlashDataClient:
         job = data.get("job")
         if data.get("status") == "failed" or (isinstance(job, dict) and job.get("status") == "failed"):
             raise FlashDataError("FlashData could not complete the query. Check its details in Jobs.")
+        if fmt == "markdown":
+            if data.get("status") not in (None, "done", "completed") or not isinstance(data.get("content"), str):
+                raise FlashDataError("No completed Markdown result was returned. Check Jobs before submitting again.")
+            return data
         if data.get("status") not in (None, "done", "completed") or not isinstance(data.get("results"), list):
             raise FlashDataError("No completed result was returned. Check Jobs before submitting again.")
         return data
@@ -108,10 +138,22 @@ class FlashDataClient:
             raise FlashDataError("The job status could not be read. Retry this read; do not submit a new query.")
         return data
 
-    def get_job_results(self, job_id):
+    def get_job_results(self, job_id, *, response_format: str = "json"):
+        fmt = normalize_response_format(response_format)
         status = self.get_job(job_id)
         if status["job"].get("status") != "completed":
             return status
+        if fmt == "markdown":
+            result = self._request(
+                "GET",
+                f"{JOBS_URL}/{job_id}/results",
+                extra_headers={"X-Respond-With": "markdown"},
+            )
+            self._check_status(result)
+            output = self._json(result)
+            if not isinstance(output.get("content"), str):
+                raise FlashDataError("No completed Markdown result was returned. Retry this read; do not resubmit the query.")
+            return {**status, "output": output}
         identity = self._request("GET", AUTH_URL)
         self._check_status(identity)
         origin = self._json(identity).get("result_origin")

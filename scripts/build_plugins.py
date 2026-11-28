@@ -47,6 +47,12 @@ def build_source(source: str, destination: Path) -> dict:
         shutil.copyfile(ROOT / filename, destination / filename)
     for filename in ["README.md", "PRIVACY.md"]:
         shutil.copyfile(ROOT / "plugins" / source / filename, destination / filename)
+    localized_dir = ROOT / "plugins" / source / "readme"
+    if localized_dir.is_dir():
+        dest_readme_dir = destination / "readme"
+        dest_readme_dir.mkdir(exist_ok=True)
+        for localized in sorted(localized_dir.glob("README_*.md")):
+            shutil.copyfile(localized, dest_readme_dir / localized.name)
     shutil.copyfile(ROOT / "_assets" / config["icon"], destination / "_assets/icon.svg")
     shutil.copyfile(ROOT / "provider/flashdata.py", destination / "provider/flashdata.py")
     for path in (ROOT / "flashdata").glob("*.py"):

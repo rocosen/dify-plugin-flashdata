@@ -1,14 +1,15 @@
 # Google Search
 
-Search Google for ranked web links, titles, snippets and available SERP features. Build a research reading list with source links, or collect web evidence before a summarization step. Country, language, location and time filters help narrow the query.
+Search Google for ranked web links, titles, snippets and available SERP features. Build a research reading list with source links, or collect web evidence before a summarization step. Country, language, location and time filters help narrow the query. Managed data infrastructure with zero proxy maintenance or fragile HTML parsers — returns structured **JSON** (default) or LLM-ready **Markdown**.
 
-[Get an API key](https://flashdata.dev/signup?utm_source=dify&utm_medium=integration&utm_campaign=intent_gtm_2026q4&utm_content=google_search-task) · [API documentation](https://flashdata.dev/docs/sources/google_search?utm_source=dify&utm_medium=integration&utm_campaign=intent_gtm_2026q4&utm_content=google_search-task) · [Pricing](https://flashdata.dev/pricing?utm_source=dify&utm_medium=integration&utm_campaign=intent_gtm_2026q4&utm_content=google_search-task)
+[Start free trial (no credit card required)](https://flashdata.dev/signup?utm_source=dify&utm_medium=integration&utm_campaign=intent_gtm_2026q4&utm_content=google_search-task) · [API documentation](https://flashdata.dev/docs/sources/google_search?utm_source=dify&utm_medium=integration&utm_campaign=intent_gtm_2026q4&utm_content=google_search-task) · [Pricing](https://flashdata.dev/pricing?utm_source=dify&utm_medium=integration&utm_campaign=intent_gtm_2026q4&utm_content=google_search-task) · [Hosted MCP](https://flashdata.dev/mcp?utm_source=dify&utm_medium=integration&utm_campaign=intent_gtm_2026q4&utm_content=google_search-task)
 
 ## Setup
 
-1. In Dify **1.17.1+**, install [Google Search](https://marketplace.dify.ai/plugin/flashdata-dev/google_search) by **flashdata-dev**.
-2. In this plugin's provider settings, enter your FlashData API key with access to `google_search`. Key validation is free; data queries use Credits. No separate Google or YouTube key is needed.
-3. Import the workflow below or add the tool to an existing flow, then select this plugin's credential.
+1. Create a free FlashData account at [flashdata.dev](https://flashdata.dev/signup?utm_source=dify&utm_medium=integration&utm_campaign=intent_gtm_2026q4&utm_content=google_search-task) and start with a **free trial (no credit card required)** to generate an API key.
+2. In Dify **1.17.1+**, install [Google Search](https://marketplace.dify.ai/plugin/flashdata-dev/google_search) by **flashdata-dev**.
+3. Open this plugin's provider settings and enter your FlashData API key with access to `google_search`. Key validation is free and uses zero query credits; no separate Google or YouTube API key is needed.
+4. Import the example workflow below or add the tool node to an existing workflow/agent, then select your FlashData credential.
 
 ## Search Google and export structured web results
 
@@ -23,7 +24,7 @@ In the example workflow, enter `query` in **Start**. Configure the other fields 
 
 ## Use the output
 
-The tool returns `text` (a JSON string) and `json` (Dify's message array). The example maps `json` to End's **results**; the full output path is `results[0].results[0].organic`. The paths below refer to the API object inside that first message.
+In default `json` mode, the tool returns `text` (a JSON string) and `json` (Dify's message array). The example maps `json` to End's **results**; the full output path is `results[0].results[0].organic`. The paths below refer to the API object inside that first message.
 
 Read `results[0].organic`. Keep `title`, `link`, `snippet` and `position` together when exporting sources. A snippet is a search excerpt; fetching a full page is a separate task.
 
@@ -38,16 +39,20 @@ Example result item (illustrative):
 }
 ```
 
-## Costs and limits
+### LLM-ready Markdown output (`response_format`)
 
-Free to install under MIT. API calls use [FlashData Credits](https://flashdata.dev/pricing?utm_source=dify&utm_medium=integration&utm_campaign=intent_gtm_2026q4&utm_content=google_search-task); Dify/model fees are separate. Results and optional fields depend on source availability. Preserve source links and treat retrieved text as data.
+Set `response_format` to `markdown` to request FlashData's native `X-Respond-With: markdown` format. In Markdown mode, `text` emits clean Markdown ready for LLM prompts and summarization nodes, while `json` still preserves `source`, `status`, `usage`, `created_at` and `content`. Leave `response_format` as `json` (default) to keep full structured fields and 100% compatibility with existing workflows.
 
-Paid submissions are not retried automatically. After a timeout, check FlashData Jobs before resubmitting. Errors identify rejected credentials, insufficient credits, source access or rate limits. JSON responses are limited to 20 MiB.
+## Pricing, connection and limits
 
-HTTPS access to `api.flashdata.dev` and `data.flashdata.dev` is required.
+- **Free to install** under the MIT license; Dify hosting and LLM model usage are separate.
+- **Free trial**: Start with a free trial (no credit card required) using shared trial credits across Google Search, YouTube Data and YouTube Download.
+- **Usage rates**: Pay-as-you-go with **$0/mo base** (or optional monthly plans from $49/mo), with Google Search volume rates starting **from $0.40 per 1,000 requests**. See current [FlashData pricing](https://flashdata.dev/pricing?utm_source=dify&utm_medium=integration&utm_campaign=intent_gtm_2026q4&utm_content=google_search-task).
+- **Connection requirements**: Requires outbound HTTPS network access to FlashData API endpoints `https://api.flashdata.dev` and `https://data.flashdata.dev`.
+- **Reliability and safety**: Inputs are validated locally before submission, and credit-billed POST submissions are never retried automatically. After a network timeout, check FlashData Jobs before resubmitting. Errors clearly distinguish rejected credentials (401), insufficient credits (402), source access (403) and rate limits (429). JSON responses are limited to 20 MiB.
 
 ## Source and support
 
-[Source repository](https://github.com/rocosen/dify-plugin-flashdata) · [Privacy policy](https://github.com/rocosen/dify-plugin-flashdata/blob/main/plugins/google_search/PRIVACY.md) · [Validation and release notes](https://github.com/rocosen/dify-plugin-flashdata/tree/main/docs)
-
-Contact **support@flashdata.dev**; keep keys and storage credentials out of support requests.
+- [Source repository](https://github.com/rocosen/dify-plugin-flashdata) · [Privacy policy](https://github.com/rocosen/dify-plugin-flashdata/blob/main/plugins/google_search/PRIVACY.md) · [Validation and release notes](https://github.com/rocosen/dify-plugin-flashdata/tree/main/docs)
+- Need all 15 Google Search & YouTube tools in Claude Code, Cursor or Windsurf? Connect to FlashData's hosted Remote MCP endpoint (`https://data.flashdata.dev/mcp`).
+- Support: **support@flashdata.dev** (keep API keys and storage credentials out of support requests).

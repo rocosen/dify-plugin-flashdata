@@ -1,0 +1,403 @@
+app:
+  name: YouTube Viral Topic & Keyword Explorer
+  description: Combine YouTube Autocomplete suggestions (flashdata-dev/youtube_suggestions),
+    filtered YouTube Search (flashdata-dev/youtube_search) and competitor channel
+    uploads (flashdata-dev/youtube_channel) in parallel to discover high-performing
+    video ideas. Free trial (no credit card required).
+  icon: 🚀
+  icon_background: '#EDE9FE'
+  mode: workflow
+  use_icon_as_answer_icon: false
+dependencies: []
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - id: start-yt_suggest_node
+      source: start
+      target: yt_suggest_node
+      sourceHandle: source
+      targetHandle: target
+      type: custom
+      data:
+        sourceType: start
+        targetType: tool
+        isInIteration: false
+        isInLoop: false
+      zIndex: 0
+    - id: start-yt_search_node
+      source: start
+      target: yt_search_node
+      sourceHandle: source
+      targetHandle: target
+      type: custom
+      data:
+        sourceType: start
+        targetType: tool
+        isInIteration: false
+        isInLoop: false
+      zIndex: 0
+    - id: start-yt_channel_node
+      source: start
+      target: yt_channel_node
+      sourceHandle: source
+      targetHandle: target
+      type: custom
+      data:
+        sourceType: start
+        targetType: tool
+        isInIteration: false
+        isInLoop: false
+      zIndex: 0
+    - id: yt_suggest_node-topic_report
+      source: yt_suggest_node
+      target: topic_report
+      sourceHandle: source
+      targetHandle: target
+      type: custom
+      data:
+        sourceType: tool
+        targetType: template-transform
+        isInIteration: false
+        isInLoop: false
+      zIndex: 0
+    - id: yt_search_node-topic_report
+      source: yt_search_node
+      target: topic_report
+      sourceHandle: source
+      targetHandle: target
+      type: custom
+      data:
+        sourceType: tool
+        targetType: template-transform
+        isInIteration: false
+        isInLoop: false
+      zIndex: 0
+    - id: yt_channel_node-topic_report
+      source: yt_channel_node
+      target: topic_report
+      sourceHandle: source
+      targetHandle: target
+      type: custom
+      data:
+        sourceType: tool
+        targetType: template-transform
+        isInIteration: false
+        isInLoop: false
+      zIndex: 0
+    - id: topic_report-end
+      source: topic_report
+      target: end
+      sourceHandle: source
+      targetHandle: target
+      type: custom
+      data:
+        sourceType: template-transform
+        targetType: end
+        isInIteration: false
+        isInLoop: false
+      zIndex: 0
+    nodes:
+    - id: start
+      type: custom
+      position:
+        x: 30
+        y: 240
+      positionAbsolute:
+        x: 30
+        y: 240
+      width: 244
+      height: 120
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: start
+        title: Start
+        desc: Configure your research inputs below.
+        selected: false
+        variables:
+        - label: Seed Topic / Keyword
+          variable: keyword
+          type: text-input
+          required: true
+          max_length: 200
+          options: []
+        - label: Reference Channel (@handle)
+          variable: channel_handle
+          type: text-input
+          required: true
+          default: '@GoogleDevelopers'
+          max_length: 100
+          options: []
+        - label: Language (e.g. en, ja)
+          variable: language
+          type: text-input
+          required: false
+          default: en
+          max_length: 35
+          options: []
+        - label: Region (e.g. US, JP)
+          variable: region
+          type: text-input
+          required: false
+          default: US
+          max_length: 2
+          options: []
+    - id: yt_suggest_node
+      type: custom
+      position:
+        x: 340
+        y: 80
+      positionAbsolute:
+        x: 340
+        y: 80
+      width: 244
+      height: 110
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: tool
+        title: YouTube Autocomplete
+        desc: Discover autocomplete keyword phrases for the seed topic.
+        provider_id: flashdata-dev/youtube_suggestions/youtube_suggestions
+        provider_name: flashdata-dev/youtube_suggestions/youtube_suggestions
+        provider_type: builtin
+        tool_name: youtube_suggestions
+        tool_label: YouTube Autocomplete
+        tool_configurations: {}
+        tool_node_version: '2'
+        tool_parameters:
+          query:
+            type: mixed
+            value: '{{#start.keyword#}}'
+          language:
+            type: mixed
+            value: '{{#start.language#}}'
+          region:
+            type: mixed
+            value: '{{#start.region#}}'
+        is_team_authorization: true
+        retry_config:
+          retry_enabled: false
+          max_retries: 0
+          retry_interval: 1000
+    - id: yt_search_node
+      type: custom
+      position:
+        x: 340
+        y: 240
+      positionAbsolute:
+        x: 340
+        y: 240
+      width: 244
+      height: 110
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: tool
+        title: YouTube Search
+        desc: Find top matching videos sorted by view count.
+        provider_id: flashdata-dev/youtube_search/youtube_search
+        provider_name: flashdata-dev/youtube_search/youtube_search
+        provider_type: builtin
+        tool_name: youtube_search
+        tool_label: YouTube Search
+        tool_configurations: {}
+        tool_node_version: '2'
+        tool_parameters:
+          query:
+            type: mixed
+            value: '{{#start.keyword#}}'
+          max_results:
+            type: constant
+            value: 10
+          filters_json:
+            type: constant
+            value: '{"sort_by":"view_count","type":"video"}'
+        is_team_authorization: true
+        retry_config:
+          retry_enabled: false
+          max_retries: 0
+          retry_interval: 1000
+    - id: yt_channel_node
+      type: custom
+      position:
+        x: 340
+        y: 400
+      positionAbsolute:
+        x: 340
+        y: 400
+      width: 244
+      height: 110
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: tool
+        title: YouTube Channel Data
+        desc: Inspect a benchmark creator's recent uploads.
+        provider_id: flashdata-dev/youtube_channel/youtube_channel
+        provider_name: flashdata-dev/youtube_channel/youtube_channel
+        provider_type: builtin
+        tool_name: youtube_channel
+        tool_label: YouTube Channel Data
+        tool_configurations: {}
+        tool_node_version: '2'
+        tool_parameters:
+          handle:
+            type: mixed
+            value: '{{#start.channel_handle#}}'
+          video_limit:
+            type: constant
+            value: 10
+        is_team_authorization: true
+        retry_config:
+          retry_enabled: false
+          max_retries: 0
+          retry_interval: 1000
+    - id: topic_report
+      type: custom
+      position:
+        x: 680
+        y: 240
+      positionAbsolute:
+        x: 680
+        y: 240
+      width: 244
+      height: 90
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: template-transform
+        title: Assemble Topic Report
+        desc: Formats FlashData outputs into a clean Markdown brief ready for copy-paste
+          or downstream LLM nodes.
+        selected: false
+        variables:
+        - variable: keyword
+          value_selector:
+          - start
+          - keyword
+        - variable: suggestions
+          value_selector:
+          - yt_suggest_node
+          - text
+        - variable: top_videos
+          value_selector:
+          - yt_search_node
+          - text
+        - variable: channel_data
+          value_selector:
+          - yt_channel_node
+          - text
+        template: '# YouTube Topic & Keyword Research: {{ keyword }}
+
+
+          ## 1. Autocomplete Suggestions
+
+          {{ suggestions }}
+
+
+          ## 2. Top Videos by View Count
+
+          {{ top_videos }}
+
+
+          ## 3. Benchmark Channel Recent Uploads
+
+          {{ channel_data }}
+
+          '
+    - id: end
+      type: custom
+      position:
+        x: 990
+        y: 240
+      positionAbsolute:
+        x: 990
+        y: 240
+      width: 244
+      height: 110
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: end
+        title: End
+        desc: ''
+        selected: true
+        outputs:
+        - variable: research_report
+          value_selector:
+          - topic_report
+          - output
+          value_type: string
+        - variable: suggestions_json
+          value_selector:
+          - yt_suggest_node
+          - json
+          value_type: array[object]
+        - variable: search_json
+          value_selector:
+          - yt_search_node
+          - json
+          value_type: array[object]
+        - variable: channel_json
+          value_selector:
+          - yt_channel_node
+          - json
+          value_type: array[object]
+    viewport:
+      x: 0
+      y: 0
+      zoom: 0.7

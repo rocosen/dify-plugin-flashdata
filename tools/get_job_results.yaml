@@ -3,14 +3,20 @@ identity:
   author: flashdata-dev
   label:
     en_US: Get Job Results
+    zh_Hans: 获取任务结果
+    ja_JP: ジョブ結果取得
 description:
   human:
     en_US: Read the result of a completed FlashData job, including download upload
-      manifests. Pending or failed jobs return their current status. Results expire
-      24 hours after completion; this does not resubmit the paid query.
-  llm: Read the result of a completed FlashData job, including download upload manifests.
-    Pending or failed jobs return their current status. Results expire 24 hours after
-    completion; this does not resubmit the paid query.
+      manifests, in JSON or Markdown. Pending or failed jobs return their current
+      status. Results expire 24 hours after completion; this does not resubmit the
+      query.
+    zh_Hans: 获取已完成 FlashData 异步任务的结果清单（支持 JSON 或 Markdown），未完成则返回当前状态。结果保留 24 小时，读取不重复提交任务。
+    ja_JP: 完了した FlashData ジョブの結果（ダウンロードマニフェスト等）を JSON または Markdown で取得します。結果は完了後 24
+      時間保持され、再実行は発生しません。
+  llm: Read the result of a completed FlashData job, including download upload manifests,
+    in JSON or Markdown. Pending or failed jobs return their current status. Results
+    expire 24 hours after completion; this does not resubmit the query.
 parameters:
 - name: job_id
   type: string
@@ -20,6 +26,33 @@ parameters:
   human_description:
     en_US: The id returned by the download submission, beginning with job_.
   llm_description: The id returned by the download submission, beginning with job_.
+  form: llm
+- name: response_format
+  type: select
+  required: false
+  default: json
+  options:
+  - value: json
+    label:
+      en_US: JSON (structured fields)
+      zh_Hans: JSON（结构化字段）
+      ja_JP: JSON（構造化フィールド）
+  - value: markdown
+    label:
+      en_US: Markdown (LLM-ready text)
+      zh_Hans: Markdown（大模型友好文本）
+      ja_JP: Markdown（LLM 向けテキスト）
+  label:
+    en_US: Response format
+    zh_Hans: 返回格式
+    ja_JP: レスポンス形式
+  human_description:
+    en_US: Choose json (default) for full structured fields or markdown for concise
+      LLM-ready Markdown via X-Respond-With.
+    zh_Hans: 选择 json（默认，返回完整结构化字段）或 markdown（通过 X-Respond-With 返回适合大模型直接阅读的精简 Markdown）。
+    ja_JP: 構造化フィールドを返す json（デフォルト）または LLM 向けの簡潔な Markdown を返す markdown（X-Respond-With）を選択します。
+  llm_description: 'Output format: "json" (default) returns full structured fields;
+    "markdown" returns concise LLM-ready Markdown text via X-Respond-With.'
   form: llm
 extra:
   python:

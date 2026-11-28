@@ -72,7 +72,7 @@ Start input and tool settings:
 }
 ```
 
-Read `results[0].shopping`. Compare `title`, `productId`, merchant `source`, `price` and `link`. Keep variants and currencies separate; an offer snapshot does not guarantee inventory or checkout price.
+Read `results[0].shopping`. Compare `title`, `productId`, merchant `source`, `price` and `link`. Keep variants and currencies separate; an offer snapshot does not guarantee inventory or final store price.
 
 ## Google Video Search: Find video results across websites
 

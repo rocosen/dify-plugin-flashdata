@@ -1,0 +1,262 @@
+app:
+  name: YouTube Video & Audio Cloud Archiver
+  description: Submit a cloud-managed YouTube video or audio download directly to
+    your S3, GCS, Azure or R2 storage via FlashData YouTube Download (flashdata-dev/youtube_download)
+    with zero local server overhead. Configure Download storage JSON in plugin provider
+    credentials (never inside workflow inputs). Free trial (no credit card required).
+  icon: ☁️
+  icon_background: '#FFE4E6'
+  mode: workflow
+  use_icon_as_answer_icon: false
+dependencies: []
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - id: start-yt_download_node
+      source: start
+      target: yt_download_node
+      sourceHandle: source
+      targetHandle: target
+      type: custom
+      data:
+        sourceType: start
+        targetType: tool
+        isInIteration: false
+        isInLoop: false
+      zIndex: 0
+    - id: yt_download_node-format_receipt
+      source: yt_download_node
+      target: format_receipt
+      sourceHandle: source
+      targetHandle: target
+      type: custom
+      data:
+        sourceType: tool
+        targetType: template-transform
+        isInIteration: false
+        isInLoop: false
+      zIndex: 0
+    - id: format_receipt-end
+      source: format_receipt
+      target: end
+      sourceHandle: source
+      targetHandle: target
+      type: custom
+      data:
+        sourceType: template-transform
+        targetType: end
+        isInIteration: false
+        isInLoop: false
+      zIndex: 0
+    nodes:
+    - id: start
+      type: custom
+      position:
+        x: 30
+        y: 240
+      positionAbsolute:
+        x: 30
+        y: 240
+      width: 244
+      height: 120
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: start
+        title: Start
+        desc: Configure your research inputs below.
+        selected: false
+        variables:
+        - label: YouTube Video URL or ID
+          variable: video_id
+          type: text-input
+          required: true
+          max_length: 200
+          options: []
+        - label: Download Type
+          variable: download_type
+          type: select
+          required: true
+          default: audio_video
+          options:
+          - audio_video
+          - audio
+          - video
+        - label: Video Quality (for video/audio_video)
+          variable: video_quality
+          type: select
+          required: false
+          default: <=720
+          options:
+          - <=360
+          - <=480
+          - <=720
+          - <=1080
+          - best
+    - id: yt_download_node
+      type: custom
+      position:
+        x: 340
+        y: 240
+      positionAbsolute:
+        x: 340
+        y: 240
+      width: 244
+      height: 110
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: tool
+        title: YouTube Download
+        desc: Submit an asynchronous download job delivering media to your configured
+          cloud storage.
+        provider_id: flashdata-dev/youtube_download/youtube_download
+        provider_name: flashdata-dev/youtube_download/youtube_download
+        provider_type: builtin
+        tool_name: youtube_download
+        tool_label: YouTube Download
+        tool_configurations: {}
+        tool_node_version: '2'
+        tool_parameters:
+          video_id:
+            type: mixed
+            value: '{{#start.video_id#}}'
+          download_type:
+            type: mixed
+            value: '{{#start.download_type#}}'
+          video_quality:
+            type: mixed
+            value: '{{#start.video_quality#}}'
+          upload_metadata:
+            type: constant
+            value: true
+        is_team_authorization: true
+        retry_config:
+          retry_enabled: false
+          max_retries: 0
+          retry_interval: 1000
+    - id: format_receipt
+      type: custom
+      position:
+        x: 650
+        y: 240
+      positionAbsolute:
+        x: 650
+        y: 240
+      width: 244
+      height: 90
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: template-transform
+        title: Format Job Receipt
+        desc: Formats FlashData outputs into a clean Markdown brief ready for copy-paste
+          or downstream LLM nodes.
+        selected: false
+        variables:
+        - variable: video_id
+          value_selector:
+          - start
+          - video_id
+        - variable: receipt_text
+          value_selector:
+          - yt_download_node
+          - text
+        template: '# YouTube Cloud Archive Job Submitted
+
+
+          **Video:** {{ video_id }}
+
+
+          ## Job Receipt
+
+
+          {{ receipt_text }}
+
+
+          **Next step:** Save the `id` (`job_...`) above and poll **Get Job**, then
+          fetch the upload manifest via **Get Job Results** (do not rerun this workflow
+          to poll).'
+    - id: end
+      type: custom
+      position:
+        x: 960
+        y: 240
+      positionAbsolute:
+        x: 960
+        y: 240
+      width: 244
+      height: 110
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: end
+        title: End
+        desc: ''
+        selected: true
+        outputs:
+        - variable: receipt_summary
+          value_selector:
+          - format_receipt
+          - output
+          value_type: string
+        - variable: receipt_json
+          value_selector:
+          - yt_download_node
+          - json
+          value_type: array[object]
+    viewport:
+      x: 0
+      y: 0
+      zoom: 0.7

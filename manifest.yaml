@@ -1,16 +1,15 @@
-version: 0.2.6
+version: 0.2.7
 type: plugin
 author: flashdata-dev
 name: flashdata
 label:
   en_US: Google Search & YouTube Tools
   zh_Hans: Google 搜索与 YouTube 工具
+  ja_JP: Google 検索 & YouTube ツール
 description:
-  en_US: Google Search, News, Images, Shopping, Videos and Places. YouTube search,
-    transcripts, captions, metadata, chapters, channels, autocomplete, license labels
-    and video/audio delivery to your storage. Paid FlashData API.
-  zh_Hans: Google 网页、新闻、图片、购物、视频与地点搜索；YouTube 搜索、字幕、元数据、章节、频道、联想词、许可标签及视频/音频交付到自有存储。使用付费
-    FlashData API。
+  en_US: Real-time Google Search (Web, News, Images, Shopping, Videos, Places) and YouTube data, transcripts, channels and cloud downloads. Returns structured JSON or LLM-ready Markdown. Start with a free trial (no credit card required).
+  zh_Hans: 实时 Google 搜索（网页、新闻、图片、购物、视频、地点）与 YouTube 数据、字幕、频道及云端下载，支持结构化 JSON 与 LLM 友好的 Markdown 输出。免绑卡免费试用。
+  ja_JP: リアルタイム Google 検索（ウェブ・ニュース・画像・ショッピング・動画・プレイス）および YouTube データ・字幕・チャンネル・クラウドダウンロード対応。構造化 JSON と LLM 向け Markdown 出力に対応し、クレジットカード不要の無料トライアルで開始できます。
 icon: icon.svg
 created_at: '2026-10-09T09:00:00Z'
 resource:
@@ -32,6 +31,7 @@ meta:
 tags:
 - search
 - videos
+- productivity
 privacy: PRIVACY.md
 repo: https://github.com/rocosen/dify-plugin-flashdata
 contact: support@flashdata.dev

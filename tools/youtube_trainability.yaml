@@ -3,11 +3,16 @@ identity:
   author: flashdata-dev
   label:
     en_US: YouTube License Metadata
+    zh_Hans: YouTube 许可元数据
+    ja_JP: YouTube ライセンス情報
 description:
   human:
     en_US: Read the Creative Commons license classification exposed by the video metadata.
       The API source is youtube_trainability; this does not read creator training
       settings or grant training permission.
+    zh_Hans: 查询 YouTube 视频公开元数据中的 Creative Commons 许可分类（不授予训练许可），支持 JSON / Markdown
+      返回格式。
+    ja_JP: YouTube 動画の Creative Commons ライセンス分類メタデータを取得します。JSON / Markdown 出力対応。
   llm: Read the Creative Commons license classification exposed by the video metadata.
     The API source is youtube_trainability; this does not read creator training settings
     or grant training permission.
@@ -22,6 +27,33 @@ parameters:
       to an ID.
   llm_description: An 11-character video ID or youtube.com / youtu.be video URL; parsed
     locally to an ID.
+  form: llm
+- name: response_format
+  type: select
+  required: false
+  default: json
+  options:
+  - value: json
+    label:
+      en_US: JSON (structured fields)
+      zh_Hans: JSON（结构化字段）
+      ja_JP: JSON（構造化フィールド）
+  - value: markdown
+    label:
+      en_US: Markdown (LLM-ready text)
+      zh_Hans: Markdown（大模型友好文本）
+      ja_JP: Markdown（LLM 向けテキスト）
+  label:
+    en_US: Response format
+    zh_Hans: 返回格式
+    ja_JP: レスポンス形式
+  human_description:
+    en_US: Choose json (default) for full structured fields or markdown for concise
+      LLM-ready Markdown via X-Respond-With.
+    zh_Hans: 选择 json（默认，返回完整结构化字段）或 markdown（通过 X-Respond-With 返回适合大模型直接阅读的精简 Markdown）。
+    ja_JP: 構造化フィールドを返す json（デフォルト）または LLM 向けの簡潔な Markdown を返す markdown（X-Respond-With）を選択します。
+  llm_description: 'Output format: "json" (default) returns full structured fields;
+    "markdown" returns concise LLM-ready Markdown text via X-Respond-With.'
   form: llm
 extra:
   python:

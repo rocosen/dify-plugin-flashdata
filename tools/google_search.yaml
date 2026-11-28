@@ -3,11 +3,17 @@ identity:
   author: flashdata-dev
   label:
     en_US: Google Search
+    zh_Hans: Google 搜索
+    ja_JP: Google 検索
 description:
   human:
     en_US: Get ranked web links, titles, snippets and available SERP features for
       a query. Use country, language, location or time filters to narrow a research
       topic.
+    zh_Hans: 实时执行 Google 网页搜索，返回排名链接、标题、摘要及可用 SERP 特征，支持国家、语言、地区、时间筛选以及 JSON / Markdown
+      返回格式。
+    ja_JP: リアルタイム Google ウェブ検索を実行し、順位付きリンク・タイトル・スニペット・SERP 特徴を取得します。国・言語・地域・期間フィルタおよび
+      JSON / Markdown 出力に対応。
   llm: Get ranked web links, titles, snippets and available SERP features for a query.
     Use country, language, location or time filters to narrow a research topic.
 parameters:
@@ -90,6 +96,33 @@ parameters:
   llm_description: Whether Google may autocorrect the search terms.
   form: llm
   default: true
+- name: response_format
+  type: select
+  required: false
+  default: json
+  options:
+  - value: json
+    label:
+      en_US: JSON (structured fields)
+      zh_Hans: JSON（结构化字段）
+      ja_JP: JSON（構造化フィールド）
+  - value: markdown
+    label:
+      en_US: Markdown (LLM-ready text)
+      zh_Hans: Markdown（大模型友好文本）
+      ja_JP: Markdown（LLM 向けテキスト）
+  label:
+    en_US: Response format
+    zh_Hans: 返回格式
+    ja_JP: レスポンス形式
+  human_description:
+    en_US: Choose json (default) for full structured fields or markdown for concise
+      LLM-ready Markdown via X-Respond-With.
+    zh_Hans: 选择 json（默认，返回完整结构化字段）或 markdown（通过 X-Respond-With 返回适合大模型直接阅读的精简 Markdown）。
+    ja_JP: 構造化フィールドを返す json（デフォルト）または LLM 向けの簡潔な Markdown を返す markdown（X-Respond-With）を選択します。
+  llm_description: 'Output format: "json" (default) returns full structured fields;
+    "markdown" returns concise LLM-ready Markdown text via X-Respond-With.'
+  form: llm
 extra:
   python:
     source: tools/google_search.py

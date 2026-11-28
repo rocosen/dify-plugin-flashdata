@@ -3,11 +3,15 @@ identity:
   author: flashdata-dev
   label:
     en_US: Google News
+    zh_Hans: Google 新闻
+    ja_JP: Google ニュース
 description:
   human:
     en_US: Find news titles, publisher links, dates and snippets about a topic. Use
       the source links to build a news digest; the response is search data, not full
       articles.
+    zh_Hans: 检索 Google 新闻头条、媒体来源、发布日期与文章摘要链接，支持时间筛选与 JSON / Markdown 返回格式。
+    ja_JP: Google ニュースの見出し・配信元・日時・スニペットと記事リンクを取得します。期間フィルタおよび JSON / Markdown 出力に対応。
   llm: Find news titles, publisher links, dates and snippets about a topic. Use the
     source links to build a news digest; the response is search data, not full articles.
 parameters:
@@ -86,6 +90,33 @@ parameters:
   human_description:
     en_US: Whether Google may autocorrect the search terms.
   llm_description: Whether Google may autocorrect the search terms.
+  form: llm
+- name: response_format
+  type: select
+  required: false
+  default: json
+  options:
+  - value: json
+    label:
+      en_US: JSON (structured fields)
+      zh_Hans: JSON（结构化字段）
+      ja_JP: JSON（構造化フィールド）
+  - value: markdown
+    label:
+      en_US: Markdown (LLM-ready text)
+      zh_Hans: Markdown（大模型友好文本）
+      ja_JP: Markdown（LLM 向けテキスト）
+  label:
+    en_US: Response format
+    zh_Hans: 返回格式
+    ja_JP: レスポンス形式
+  human_description:
+    en_US: Choose json (default) for full structured fields or markdown for concise
+      LLM-ready Markdown via X-Respond-With.
+    zh_Hans: 选择 json（默认，返回完整结构化字段）或 markdown（通过 X-Respond-With 返回适合大模型直接阅读的精简 Markdown）。
+    ja_JP: 構造化フィールドを返す json（デフォルト）または LLM 向けの簡潔な Markdown を返す markdown（X-Respond-With）を選択します。
+  llm_description: 'Output format: "json" (default) returns full structured fields;
+    "markdown" returns concise LLM-ready Markdown text via X-Respond-With.'
   form: llm
 extra:
   python:

@@ -1,0 +1,270 @@
+app:
+  name: Daily Google News Industry Briefing Bot
+  description: Monitor breaking industry, company or competitor news in real time
+    using FlashData Google News (flashdata-dev/google_news) with time-window filtering
+    (past day/week). Start with a free trial (no credit card required).
+  icon: 📰
+  icon_background: '#FEF3C7'
+  mode: workflow
+  use_icon_as_answer_icon: false
+dependencies: []
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - id: start-google_news_node
+      source: start
+      target: google_news_node
+      sourceHandle: source
+      targetHandle: target
+      type: custom
+      data:
+        sourceType: start
+        targetType: tool
+        isInIteration: false
+        isInLoop: false
+      zIndex: 0
+    - id: google_news_node-format_digest
+      source: google_news_node
+      target: format_digest
+      sourceHandle: source
+      targetHandle: target
+      type: custom
+      data:
+        sourceType: tool
+        targetType: template-transform
+        isInIteration: false
+        isInLoop: false
+      zIndex: 0
+    - id: format_digest-end
+      source: format_digest
+      target: end
+      sourceHandle: source
+      targetHandle: target
+      type: custom
+      data:
+        sourceType: template-transform
+        targetType: end
+        isInIteration: false
+        isInLoop: false
+      zIndex: 0
+    nodes:
+    - id: start
+      type: custom
+      position:
+        x: 30
+        y: 240
+      positionAbsolute:
+        x: 30
+        y: 240
+      width: 244
+      height: 120
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: start
+        title: Start
+        desc: Configure your research inputs below.
+        selected: false
+        variables:
+        - label: Topic or Company Name
+          variable: topic
+          type: text-input
+          required: true
+          max_length: 2000
+          options: []
+        - label: Time Window (qdr:d = 24h, qdr:w = 7d)
+          variable: tbs
+          type: select
+          required: true
+          default: qdr:w
+          options:
+          - qdr:d
+          - qdr:w
+          - qdr:m
+        - label: Country Code (gl, e.g. us, jp)
+          variable: gl
+          type: text-input
+          required: false
+          max_length: 2
+          options: []
+        - label: Language (hl, e.g. en, ja, zh-CN)
+          variable: hl
+          type: text-input
+          required: false
+          max_length: 35
+          options: []
+    - id: google_news_node
+      type: custom
+      position:
+        x: 340
+        y: 240
+      positionAbsolute:
+        x: 340
+        y: 240
+      width: 244
+      height: 110
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: tool
+        title: Google News
+        desc: Collect live headlines, publishers, timestamps and article URLs via
+          FlashData.
+        provider_id: flashdata-dev/google_news/google_news
+        provider_name: flashdata-dev/google_news/google_news
+        provider_type: builtin
+        tool_name: google_news
+        tool_label: Google News
+        tool_configurations: {}
+        tool_node_version: '2'
+        tool_parameters:
+          query:
+            type: mixed
+            value: '{{#start.topic#}}'
+          tbs:
+            type: mixed
+            value: '{{#start.tbs#}}'
+          gl:
+            type: mixed
+            value: '{{#start.gl#}}'
+          hl:
+            type: mixed
+            value: '{{#start.hl#}}'
+          num:
+            type: constant
+            value: 10
+        is_team_authorization: true
+        retry_config:
+          retry_enabled: false
+          max_retries: 0
+          retry_interval: 1000
+    - id: format_digest
+      type: custom
+      position:
+        x: 650
+        y: 240
+      positionAbsolute:
+        x: 650
+        y: 240
+      width: 244
+      height: 90
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: template-transform
+        title: Format News Digest
+        desc: Formats FlashData outputs into a clean Markdown brief ready for copy-paste
+          or downstream LLM nodes.
+        selected: false
+        variables:
+        - variable: topic
+          value_selector:
+          - start
+          - topic
+        - variable: tbs
+          value_selector:
+          - start
+          - tbs
+        - variable: news_text
+          value_selector:
+          - google_news_node
+          - text
+        template: '# Industry News Briefing: {{ topic }}
+
+
+          **Time Filter:** `{{ tbs }}`
+
+
+          ## Retrieved Articles
+
+
+          {{ news_text }}
+
+
+          ---
+
+          *Powered by FlashData Google News API (https://flashdata.dev). Add your
+          preferred LLM node to summarize key takeaways or push to Slack/Email.*'
+    - id: end
+      type: custom
+      position:
+        x: 960
+        y: 240
+      positionAbsolute:
+        x: 960
+        y: 240
+      width: 244
+      height: 110
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: end
+        title: End
+        desc: ''
+        selected: true
+        outputs:
+        - variable: briefing
+          value_selector:
+          - format_digest
+          - output
+          value_type: string
+        - variable: news_json
+          value_selector:
+          - google_news_node
+          - json
+          value_type: array[object]
+    viewport:
+      x: 0
+      y: 0
+      zoom: 0.7

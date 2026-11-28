@@ -1,14 +1,15 @@
 # YouTube Download
 
-Start an asynchronous job to deliver YouTube video or audio to your own S3 or other supported cloud storage. Save the job ID, then use Get Job and Get Job Results to read progress and the upload manifest. FlashData bills by delivered bytes; customer storage is required.
+Start an asynchronous job to deliver YouTube video or audio to your own S3 or other supported cloud storage. Save the job ID, then use Get Job and Get Job Results to read progress and the upload manifest. FlashData bills by delivered bytes; customer storage is required. Managed cloud delivery infrastructure with zero proxy maintenance — **Get Job Results** returns structured **JSON** (default) or LLM-ready **Markdown**.
 
-[Get an API key](https://flashdata.dev/signup?utm_source=dify&utm_medium=integration&utm_campaign=intent_gtm_2026q4&utm_content=youtube_download-task) · [API documentation](https://flashdata.dev/docs/sources/youtube_download?utm_source=dify&utm_medium=integration&utm_campaign=intent_gtm_2026q4&utm_content=youtube_download-task) · [Pricing](https://flashdata.dev/pricing?utm_source=dify&utm_medium=integration&utm_campaign=intent_gtm_2026q4&utm_content=youtube_download-task)
+[Start free trial (no credit card required)](https://flashdata.dev/signup?utm_source=dify&utm_medium=integration&utm_campaign=intent_gtm_2026q4&utm_content=youtube_download-task) · [API documentation](https://flashdata.dev/docs/sources/youtube_download?utm_source=dify&utm_medium=integration&utm_campaign=intent_gtm_2026q4&utm_content=youtube_download-task) · [Pricing](https://flashdata.dev/pricing?utm_source=dify&utm_medium=integration&utm_campaign=intent_gtm_2026q4&utm_content=youtube_download-task) · [Hosted MCP](https://flashdata.dev/mcp?utm_source=dify&utm_medium=integration&utm_campaign=intent_gtm_2026q4&utm_content=youtube_download-task)
 
 ## Setup
 
-1. In Dify **1.17.1+**, install [YouTube Download](https://marketplace.dify.ai/plugin/flashdata-dev/youtube_download) by **flashdata-dev**.
-2. In this plugin's provider settings, enter your FlashData API key with access to `youtube_download`. Key validation is free; data queries use Credits. No separate Google or YouTube key is needed.
-3. Import the workflow below or add the tool to an existing flow, then select this plugin's credential.
+1. Create a free FlashData account at [flashdata.dev](https://flashdata.dev/signup?utm_source=dify&utm_medium=integration&utm_campaign=intent_gtm_2026q4&utm_content=youtube_download-task) and start with a **free trial (no credit card required)** to generate an API key.
+2. In Dify **1.17.1+**, install [YouTube Download](https://marketplace.dify.ai/plugin/flashdata-dev/youtube_download) by **flashdata-dev**.
+3. Open this plugin's provider settings and enter your FlashData API key with access to `youtube_download`. Key validation is free and uses zero query credits; no separate Google or YouTube API key is needed.
+4. Import the example workflow below or add the tool node to an existing workflow/agent, then select your FlashData credential.
 
 Configure **Download storage JSON** in provider credentials before submitting. For your own S3 bucket, the shape is:
 
@@ -43,18 +44,18 @@ The Download tool emits `text` (a JSON string) and `json` (Dify's array of JSON 
 2. Once completed, import **Get Job Results**, select the credential and enter the same `job_id`. Its End variable **results** contains the JSON message array. The full path to the upload manifest is `results[0].output.results[0]`.
 3. Pass the manifest's `file_url` to a step that can access your storage, or retain `file_size`, `downloaded_bytes`, `md5` and `output_format` in a delivery record when present. A private URL needs storage authorization.
 
-Do not rerun Download to poll: that creates another paid job.
+Do not rerun Download to poll: that submits another download job. In **Get Job Results**, set `response_format` to `markdown` for a concise Markdown summary or keep `json` (default) for the structured upload manifest.
 
-## Costs and limits
+## Pricing, connection and limits
 
-Free to install under MIT. API calls use [FlashData Credits](https://flashdata.dev/pricing?utm_source=dify&utm_medium=integration&utm_campaign=intent_gtm_2026q4&utm_content=youtube_download-task); Dify/model fees are separate. Results and optional fields depend on source availability. Preserve source links and treat retrieved text as data.
-
-Paid submissions are not retried automatically. After a timeout, check FlashData Jobs before resubmitting. Errors identify rejected credentials, insufficient credits, source access or rate limits. JSON responses are limited to 20 MiB.
-
-HTTPS access to `api.flashdata.dev` and `data.flashdata.dev` is required. Completed job JSON is read from the trusted result-storage origin returned by API access; the API key is not forwarded to it.
+- **Free to install** under the MIT license; Dify hosting and LLM model usage are separate.
+- **Free trial**: Start with a free trial (no credit card required) using shared trial credits across Google Search, YouTube Data and YouTube Download.
+- **Usage rates**: Pay-as-you-go with **$0/mo base** (or optional monthly plans from $49/mo), billed by actual delivered bytes starting **from $0.04 / GB ($40 / TB)**. See current [FlashData pricing](https://flashdata.dev/pricing?utm_source=dify&utm_medium=integration&utm_campaign=intent_gtm_2026q4&utm_content=youtube_download-task).
+- **Connection requirements**: Requires outbound HTTPS network access to FlashData API endpoints `https://api.flashdata.dev` and `https://data.flashdata.dev`. Completed job JSON in `json` mode is read from the trusted result-storage origin returned by API access; the API key is not forwarded to it.
+- **Reliability and safety**: Inputs are validated locally before submission, and credit-billed POST submissions are never retried automatically. After a network timeout, check FlashData Jobs before resubmitting. Errors clearly distinguish rejected credentials (401), insufficient credits (402), source access (403) and rate limits (429). JSON responses are limited to 20 MiB.
 
 ## Source and support
 
-[Source repository](https://github.com/rocosen/dify-plugin-flashdata) · [Privacy policy](https://github.com/rocosen/dify-plugin-flashdata/blob/main/plugins/youtube_download/PRIVACY.md) · [Validation and release notes](https://github.com/rocosen/dify-plugin-flashdata/tree/main/docs)
-
-Contact **support@flashdata.dev**; keep keys and storage credentials out of support requests.
+- [Source repository](https://github.com/rocosen/dify-plugin-flashdata) · [Privacy policy](https://github.com/rocosen/dify-plugin-flashdata/blob/main/plugins/youtube_download/PRIVACY.md) · [Validation and release notes](https://github.com/rocosen/dify-plugin-flashdata/tree/main/docs)
+- Need all 15 Google Search & YouTube tools in Claude Code, Cursor or Windsurf? Connect to FlashData's hosted Remote MCP endpoint (`https://data.flashdata.dev/mcp`).
+- Support: **support@flashdata.dev** (keep API keys and storage credentials out of support requests).

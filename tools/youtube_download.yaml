@@ -3,11 +3,16 @@ identity:
   author: flashdata-dev
   label:
     en_US: YouTube Download
+    zh_Hans: YouTube 视频下载
+    ja_JP: YouTube 動画ダウンロード
 description:
   human:
     en_US: Submit an asynchronous video or audio download to your configured customer
       storage. Returns a job ID. Use Get Job, then Get Job Results to read the upload
       manifest. Billed by delivered bytes under current FlashData pricing.
+    zh_Hans: 提交异步任务将 YouTube 视频或音频交付至你的自有云存储，返回任务 ID，再配合 Get Job 与 Get Job Results
+      查询状态与上传清单。
+    ja_JP: YouTube 動画または音声をご自身のクラウドストレージへ非同期配信するジョブを登録し、ジョブ ID を返します。
   llm: Submit an asynchronous video or audio download to your configured customer
     storage. Returns a job ID. Use Get Job, then Get Job Results to read the upload
     manifest. Billed by delivered bytes under current FlashData pricing.

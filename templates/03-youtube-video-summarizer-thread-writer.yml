@@ -1,0 +1,325 @@
+app:
+  name: YouTube Video Summarizer & Thread Context Builder
+  description: Extract both YouTube video metadata/chapters (flashdata-dev/youtube_metadata)
+    and timestamped transcripts (flashdata-dev/youtube_transcript) in parallel from
+    any YouTube URL or video ID — ready for instant LLM summaries, X threads or RAG
+    indexing. Start with a free trial (no credit card required).
+  icon: 🎬
+  icon_background: '#FEE2E2'
+  mode: workflow
+  use_icon_as_answer_icon: false
+dependencies: []
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        image_file_size_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - id: start-yt_meta_node
+      source: start
+      target: yt_meta_node
+      sourceHandle: source
+      targetHandle: target
+      type: custom
+      data:
+        sourceType: start
+        targetType: tool
+        isInIteration: false
+        isInLoop: false
+      zIndex: 0
+    - id: start-yt_transcript_node
+      source: start
+      target: yt_transcript_node
+      sourceHandle: source
+      targetHandle: target
+      type: custom
+      data:
+        sourceType: start
+        targetType: tool
+        isInIteration: false
+        isInLoop: false
+      zIndex: 0
+    - id: yt_meta_node-combine_context
+      source: yt_meta_node
+      target: combine_context
+      sourceHandle: source
+      targetHandle: target
+      type: custom
+      data:
+        sourceType: tool
+        targetType: template-transform
+        isInIteration: false
+        isInLoop: false
+      zIndex: 0
+    - id: yt_transcript_node-combine_context
+      source: yt_transcript_node
+      target: combine_context
+      sourceHandle: source
+      targetHandle: target
+      type: custom
+      data:
+        sourceType: tool
+        targetType: template-transform
+        isInIteration: false
+        isInLoop: false
+      zIndex: 0
+    - id: combine_context-end
+      source: combine_context
+      target: end
+      sourceHandle: source
+      targetHandle: target
+      type: custom
+      data:
+        sourceType: template-transform
+        targetType: end
+        isInIteration: false
+        isInLoop: false
+      zIndex: 0
+    nodes:
+    - id: start
+      type: custom
+      position:
+        x: 30
+        y: 240
+      positionAbsolute:
+        x: 30
+        y: 240
+      width: 244
+      height: 120
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: start
+        title: Start
+        desc: Configure your research inputs below.
+        selected: false
+        variables:
+        - label: YouTube Video URL or 11-char ID
+          variable: video_id
+          type: text-input
+          required: true
+          max_length: 200
+          options: []
+        - label: Caption Language (e.g. en, ja, zh-Hans)
+          variable: language
+          type: text-input
+          required: false
+          default: en
+          max_length: 35
+          options: []
+    - id: yt_meta_node
+      type: custom
+      position:
+        x: 340
+        y: 140
+      positionAbsolute:
+        x: 340
+        y: 140
+      width: 244
+      height: 110
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: tool
+        title: YouTube Video Metadata
+        desc: Fetch video title, description, channel details, stats and chapters.
+        provider_id: flashdata-dev/youtube_metadata/youtube_metadata
+        provider_name: flashdata-dev/youtube_metadata/youtube_metadata
+        provider_type: builtin
+        tool_name: youtube_metadata
+        tool_label: YouTube Video Metadata
+        tool_configurations: {}
+        tool_node_version: '2'
+        tool_parameters:
+          video_id:
+            type: mixed
+            value: '{{#start.video_id#}}'
+          include_formats:
+            type: constant
+            value: false
+          include_chapters:
+            type: constant
+            value: true
+        is_team_authorization: true
+        retry_config:
+          retry_enabled: false
+          max_retries: 0
+          retry_interval: 1000
+    - id: yt_transcript_node
+      type: custom
+      position:
+        x: 340
+        y: 340
+      positionAbsolute:
+        x: 340
+        y: 340
+      width: 244
+      height: 110
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: tool
+        title: YouTube Transcript
+        desc: Retrieve existing timestamped transcript segments and full text.
+        provider_id: flashdata-dev/youtube_transcript/youtube_transcript
+        provider_name: flashdata-dev/youtube_transcript/youtube_transcript
+        provider_type: builtin
+        tool_name: youtube_transcript
+        tool_label: YouTube Transcript
+        tool_configurations: {}
+        tool_node_version: '2'
+        tool_parameters:
+          video_id:
+            type: mixed
+            value: '{{#start.video_id#}}'
+          language:
+            type: mixed
+            value: '{{#start.language#}}'
+          auto:
+            type: constant
+            value: true
+        is_team_authorization: true
+        retry_config:
+          retry_enabled: false
+          max_retries: 0
+          retry_interval: 1000
+    - id: combine_context
+      type: custom
+      position:
+        x: 670
+        y: 240
+      positionAbsolute:
+        x: 670
+        y: 240
+      width: 244
+      height: 90
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: template-transform
+        title: Combine Metadata & Transcript
+        desc: Formats FlashData outputs into a clean Markdown brief ready for copy-paste
+          or downstream LLM nodes.
+        selected: false
+        variables:
+        - variable: video_id
+          value_selector:
+          - start
+          - video_id
+        - variable: metadata
+          value_selector:
+          - yt_meta_node
+          - text
+        - variable: transcript
+          value_selector:
+          - yt_transcript_node
+          - text
+        template: '# YouTube Video Research Packet
+
+
+          **Video Input:** {{ video_id }}
+
+
+          ## Metadata & Chapters
+
+
+          {{ metadata }}
+
+
+          ## Timestamped Transcript
+
+
+          {{ transcript }}
+
+
+          ---
+
+          *Powered by FlashData YouTube Data API (https://flashdata.dev). Wire this
+          output directly into any LLM node (GPT, Claude, DeepSeek, Gemini) to generate
+          chapter summaries or social threads with timestamp citations.*'
+    - id: end
+      type: custom
+      position:
+        x: 980
+        y: 240
+      positionAbsolute:
+        x: 980
+        y: 240
+      width: 244
+      height: 110
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      data:
+        type: end
+        title: End
+        desc: ''
+        selected: true
+        outputs:
+        - variable: video_packet
+          value_selector:
+          - combine_context
+          - output
+          value_type: string
+        - variable: metadata_json
+          value_selector:
+          - yt_meta_node
+          - json
+          value_type: array[object]
+        - variable: transcript_json
+          value_selector:
+          - yt_transcript_node
+          - json
+          value_type: array[object]
+    viewport:
+      x: 0
+      y: 0
+      zoom: 0.7

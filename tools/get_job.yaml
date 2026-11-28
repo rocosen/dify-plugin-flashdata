@@ -3,10 +3,14 @@ identity:
   author: flashdata-dev
   label:
     en_US: Get Job
+    zh_Hans: 查询任务状态
+    ja_JP: ジョブ状態取得
 description:
   human:
     en_US: Read the status of an existing FlashData job without submitting another
       query. Poll this read for pending or processing jobs.
+    zh_Hans: 查询已有 FlashData 异步任务的当前状态，不重复提交任务；适合轮询 pending/processing 进度。
+    ja_JP: 既存の FlashData 非同期ジョブの状態を取得します（新規ジョブは作成されません）。
   llm: Read the status of an existing FlashData job without submitting another query.
     Poll this read for pending or processing jobs.
 parameters:
