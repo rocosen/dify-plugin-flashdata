@@ -1,12 +1,10 @@
-# Google 検索 & YouTube ツール（FlashData 統合パッケージ）
+# Google 検索 & YouTube ツール（FlashData 統合プラグイン）
 
-1 つのプラグインで **15 種類の Google 検索・YouTube API ツール**（ウェブ・ニュース・画像・ショッピング・動画・プレイス検索、YouTube 検索・拡張検索・メタデータ・自動字幕・手動字幕・ライセンス情報・チャンネル・サジェスト・クラウドダウンロード）と 2 つの非同期ジョブツールを Dify ワークフロー／エージェントに組み込めます。
+公式推奨の**単一統合 FlashData プラグイン**：1 回のインストール・1 つの API キーで、**15 種類の Google 検索・YouTube API 機能**（ウェブ・ニュース・画像・ショッピング・動画・プレイス検索、YouTube 検索・拡張検索・メタデータ・自動字幕・手動字幕・ライセンス情報・チャンネル・サジェスト・クラウドダウンロード）と 2 つの非同期ジョブツール（合計 **17 ツール**）をすべて利用できます。
 
 プロキシ管理や HTML パーサー保守は不要。構造化 **JSON（デフォルト）** と LLM 向け **Markdown（`response_format=markdown`）** の両方に対応しています。
 
 [無料トライアルを開始（クレジットカード不要）](https://flashdata.dev/signup?utm_source=dify&utm_medium=integration&utm_campaign=intent_gtm_2026q4&utm_content=plugin-setup) · [料金プラン](https://flashdata.dev/ja/pricing?utm_source=dify&utm_medium=integration&utm_campaign=intent_gtm_2026q4&utm_content=plugin-pricing) · [ホスト型 MCP](https://flashdata.dev/mcp?utm_source=dify&utm_medium=integration&utm_campaign=intent_gtm_2026q4&utm_content=plugin-setup) · [ソースコード](https://github.com/rocosen/dify-plugin-flashdata)
-
-> 単一機能のみ利用したい場合は、[15 個の独立プラグイン](https://github.com/rocosen/dify-plugin-flashdata/blob/main/plugins/README.md)（Google / YouTube 専用アイコン付き）も選べます。
 
 ## セットアップ
 

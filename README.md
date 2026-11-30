@@ -1,6 +1,6 @@
-# Google Search & YouTube Tools
+# Google Search & YouTube Tools (Consolidated FlashData Plugin)
 
-**Looking for a dedicated single-purpose plugin?** [Browse the 15 independent Google and YouTube plugins](https://github.com/rocosen/dify-plugin-flashdata/blob/main/plugins/README.md), each with its own package, service icon, provider identity, task guide and workflow. This unified bundle gives you all **15 Google Search & YouTube source tools** plus two asynchronous job readers under a single Dify Marketplace install.
+The single, consolidated **FlashData** plugin for Dify — combining all **15 Google Search, YouTube Data, and YouTube Cloud Download capabilities** plus two asynchronous job readers (**17 tools total**) under one Marketplace install and one API key.
 
 Search Google, monitor news, find local places, retrieve timestamped YouTube transcripts, inspect channels or deliver YouTube video and audio to your own cloud storage — powered by FlashData's managed data infrastructure with zero proxy maintenance or fragile HTML parsers. Every query tool returns structured **JSON** (default) or LLM-ready **Markdown** (`response_format=markdown`).
 
@@ -33,7 +33,7 @@ In default `json` mode, Dify wraps the FlashData response in the tool's `json` m
 ## Setup
 
 1. Create a free FlashData account at [flashdata.dev](https://flashdata.dev/signup?utm_source=dify&utm_medium=integration&utm_campaign=intent_gtm_2026q4&utm_content=plugin-setup) and start with a **free trial (no credit card required)** to generate an API key.
-2. In Dify **1.17.1+**, install [Google Search & YouTube Tools](https://marketplace.dify.ai/plugin/flashdata-dev/flashdata) by **flashdata-dev**. For a single dedicated tool, choose its [independent plugin](https://github.com/rocosen/dify-plugin-flashdata/blob/main/plugins/README.md).
+2. In Dify **1.17.1+**, install [Google Search & YouTube Tools](https://marketplace.dify.ai/plugin/flashdata-dev/flashdata) by **flashdata-dev**. All 15 Google Search and YouTube capabilities (17 tools) are included in this single consolidated plugin.
 3. Enter your FlashData API key in provider settings. Validation is free and uses zero credits; no separate Google or YouTube key is needed. Leave **Download storage JSON** empty unless downloading media.
 4. Import a [workflow](https://github.com/rocosen/dify-plugin-flashdata/blob/main/examples/README.md), select your credential in its tool node and supply the Start input.
 

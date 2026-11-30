@@ -1,12 +1,10 @@
-# Google 搜索与 YouTube 工具（FlashData 综合包）
+# Google 搜索与 YouTube 工具（FlashData 单一合并版）
 
-一套插件即可在 Dify 工作流与 Agent 中调用全部 **15 项 Google 搜索与 YouTube 实时能力**（网页/新闻/图片/购物/视频/地点搜索 + YouTube 搜索/扩展搜索/元数据/自动字幕/上传者字幕/许可元数据/频道/联想词/云端视频音频下载）及 2 个异步任务查询工具。
+官方推荐的**单一合并版 FlashData 插件**：一次安装、一套 API Key，即可在 Dify 工作流与 Agent 中调用全部 **15 项 Google 搜索与 YouTube 实时能力**（网页/新闻/图片/购物/视频/地点搜索 + YouTube 搜索/扩展搜索/元数据/自动字幕/上传者字幕/许可元数据/频道/联想词/云端视频音频下载）及 2 个异步任务查询工具（共 **17 个工具**）。
 
 无需维护代理池或脆弱解析器，原生支持结构化 **JSON（默认）** 与 LLM 友好的 **Markdown（`response_format=markdown`）** 双输出。
 
 [免费试用（无需绑卡）](https://flashdata.dev/signup?utm_source=dify&utm_medium=integration&utm_campaign=intent_gtm_2026q4&utm_content=plugin-setup) · [价格方案](https://flashdata.dev/zh/pricing?utm_source=dify&utm_medium=integration&utm_campaign=intent_gtm_2026q4&utm_content=plugin-pricing) · [托管 MCP](https://flashdata.dev/mcp?utm_source=dify&utm_medium=integration&utm_campaign=intent_gtm_2026q4&utm_content=plugin-setup) · [源码仓库](https://github.com/rocosen/dify-plugin-flashdata)
-
-> 如只需单个功能节点，也可按需安装我们的 [15 个独立能力插件](https://github.com/rocosen/dify-plugin-flashdata/blob/main/plugins/README.md)（带独立 Google / YouTube 图标）。
 
 ## 快速配置
 
